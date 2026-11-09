@@ -29,12 +29,19 @@ parameters and are intended for simulation and visualization.
 - `adev_simulation_with_interpolation.py` compares uncompensated measurements
   with sample-and-hold and linearly interpolated compensation coefficients.
   It saves comparison plots and a text summary beside the script.
+- `adev_simulation_with_avg.py` generates 60 seconds of synthetic 1 kHz signals
+  for uncompensated, compensated, and interpolated-drift cases. It calculates
+  overlapping Allan deviation using cumulative sums, converts the results to
+  temperature uncertainty, prints the optimal integration time and readiness
+  against the allowed error, and displays a comparison plot.
 
 ## Requirements and Running
 
-The scripts use NumPy and Matplotlib. The ADEV simulations also require
-AllanTools (`allantools`) and SciPy (`scipy`). Install these packages in the
-Python environment selected for this project in VS Code, then run a script
-with **Run Python File**. The radiothermometer scripts display plots; the
-simulations save their generated files beside the script or in the specified
-output folder.
+The scripts use NumPy and Matplotlib. `adev_simulation.py` and
+`adev_simulation_with_interpolation.py` also require AllanTools (`allantools`)
+and SciPy (`scipy`); `switch asymmetry adev sim.py` also requires AllanTools.
+`adev_simulation_with_avg.py` uses a cumulative-sum implementation and does not
+require AllanTools or SciPy. Install the required packages in the Python
+environment selected for this project in VS Code, then run a script with
+**Run Python File**. Some scripts display plots, while others save generated
+files beside the script or in the specified output folder.
