@@ -29,11 +29,13 @@ parameters and are intended for simulation and visualization.
 - `adev_simulation_with_interpolation.py` compares uncompensated measurements
   with sample-and-hold and linearly interpolated compensation coefficients.
   It saves comparison plots and a text summary beside the script.
-- `adev_simulation_with_avg.py` generates 60 seconds of synthetic 1 kHz signals
-  for uncompensated, compensated, and interpolated-drift cases. It calculates
-  overlapping Allan deviation using cumulative sums, converts the results to
-  temperature uncertainty, prints the optimal integration time and readiness
-  against the allowed error, and displays a comparison plot.
+- `adev_simulation_with_avg.py` generates 120 seconds of synthetic samples at
+  the 200 Hz Dicke switch frequency for uncompensated, compensated, and linearly
+  interpolated compensation cases. It calculates overlapping Allan deviation
+  with an O(N) cumulative-sum implementation, converts the results to temperature
+  uncertainty, prints the optimal integration time and readiness result, and
+  compares the curves against the theoretical white-noise asymptote and allowed
+  temperature error.
 
 ## Requirements and Running
 
